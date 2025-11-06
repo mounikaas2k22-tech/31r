@@ -1,0 +1,13 @@
+body{
+    min-height: 800;
+    border: 8px solid black;
+    display: flex;
+    justify-content:space-evenly;
+    align-items:space-evenly;
+}   
+    .box{
+    height: 200px;
+    width: 200px;
+    background-color: aqua;#0071ff;
+    font-size: 40pt;
+}   

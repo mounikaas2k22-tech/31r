@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ Fashion Store ✨</title>
+<style>
+/* ========== GENERAL ========== */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background-color: #fff5f8;
+  color: #333;
+  scroll-behavior: smooth;
+}
+header {
+  background: #111;
+  color: #ffd6e0;
+  text-align: center;
+  padding: 1rem 0;
+  border-bottom: 3px solid #ff4081;
+}
+header h1 { margin: 0.5rem 0; font-size: 2rem; }
+nav a {
+  color: #ffb6c1;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav a:hover { color: #fff; }
+.signin-btn {
+  background: #ff4081;
+  color: #fff !important;
+  padding: 6px 12px;
+  border-radius: 5px;
+}
+.signin-btn:hover { background: #e91e63; }
+
+main { text-align: center; padding: 2rem 1rem; }
+h2 { color: #e91e63; font-size: 1.8rem; margin-bottom: 1rem; }
+
+/* ========== PRODUCTS ========== */
+.product {
+  background: #fff;
+  display: inline-block;
+  width: 250px;
+  margin: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+.product:hover { transform: scale(1.05); }
+.product img { width: 100%; border-radius: 10px; }
+.price { color: #ff4081; font-weight: bold; }
+button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+button.wishlist {
+  background: #fff;
+  color: #e91e63;
+  border: 1px solid #e91e63;
+}
+button.wishlist:hover { background: #e91e63; color: #fff; }
+button.cart {
+  background: #ff4081;
+  color: #fff;
+  margin-left: 8px;
+}
+button.cart:hover { background: #e91e63; }
+
+/* ========== FOOTER ========== */
+footer {
+  background: #111;
+  color: #ffb6c1;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+/* ========== POPUP MODALS ========== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+.modal.active { display: flex; }
+
+.modal-content {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal-content h2 { color: #e91e63; margin-bottom: 1rem; }
+.modal-content input {
+  width: 90%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.modal-content button.submit {
+  width: 95%;
+  background: #ff4081;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.modal-content button.submit:hover { background: #e91e63; }
+.modal-content p { margin-top: 1rem; }
+.modal-content a {
+  color: #e91e63;
+  font-weight: bold;
+  text-decoration: none;
+}
+.close-btn {
+  float: right;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #999;
+}
+.close-btn:hover { color: #e91e63; }
+
+@media (max-width:768px){
+  .product{width:80%;}
+  nav a{display:inline-block;margin:5px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <h1>✨ Fashion Store ✨</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#sarees">Sarees</a>
+    <a href="#lehengas">Lehengas</a>
+    <a href="#kurtis">Kurtis</a>
+    <a href="#" class="signin-btn" id="openSignIn">Sign In</a>
+  </nav>
+</header>
+
+<!-- ========== MAIN ========== -->
+<main id="home">
+  <section id="sarees">
+    <h2>Sarees</h2>
+    <div class="product">
+      <img src="./images/img2.png" alt="Saree">
+      <h3>Black Georgette Saree</h3>
+      <p class="price">₹2500</p>
+      <button class="wishlist">❤️ Wishlist</button>
+      <button class="cart">🛒 Add to Cart</button>
+    </div>
+  </section>
+
+  <section id="lehengas">
+    <h2>Lehengas</h2>
+    <div class="product">
+      <img src="./images/img3.png" alt="Lehenga">
+      <h3>Pink Bridal Lehenga</h3>
+      <p class="price">₹6000</p>
+      <button class="wishlist">❤️ Wishlist</button>
+      <button class="cart">🛒 Add to Cart</button>
+    </div>
+  </section>
+
+  <section id="kurtis">
+    <h2>Kurtis</h2>
+    <div class="product">
+      <img src="./images/img1.png" alt="Kurti">
+      <h3>Floral Anarkali Kurti</h3>
+      <p class="price">₹1800</p>
+      <button class="wishlist">❤️ Wishlist</button>
+      <button class="cart">🛒 Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <p>© 2025 Fashion Store | Designed by You</p>
+</footer>
+
+<!-- ========== SIGN IN MODAL ========== -->
+<div class="modal" id="signinModal">
+  <div class="modal-content">
+    <button class="close-btn" id="closeSignIn">&times;</button>
+    <h2>Welcome Back!</h2>
+    <form>
+      <input type="text" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit" class="submit">Sign In</button>
+    </form>
+    <p>Don’t have an account? <a href="#" id="openSignUp">Sign Up</a></p>
+  </div>
+</div>
+
+<!-- ========== SIGN UP MODAL ========== -->
+<div class="modal" id="signupModal">
+  <div class="modal-content">
+    <button class="close-btn" id="closeSignUp">&times;</button>
+    <h2>Create Account</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <input type="password" placeholder="Confirm Password" required>
+      <button type="submit" class="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="#" id="backToSignIn">Sign In</a></p>
+  </div>
+</div>
+
+<script>
+/* ======== POPUP LOGIC ======== */
+const signinModal = document.getElementById("signinModal");
+const signupModal = document.getElementById("signupModal");
+const openSignIn = document.getElementById("openSignIn");
+const openSignUp = document.getElementById("openSignUp");
+const backToSignIn = document.getElementById("backToSignIn");
+const closeSignIn = document.getElementById("closeSignIn");
+const closeSignUp = document.getElementById("closeSignUp");
+
+openSignIn.onclick = e => { e.preventDefault(); signinModal.classList.add("active"); };
+openSignUp.onclick = e => { e.preventDefault(); signinModal.classList.remove("active"); signupModal.classList.add("active"); };
+backToSignIn.onclick = e => { e.preventDefault(); signupModal.classList.remove("active"); signinModal.classList.add("active"); };
+closeSignIn.onclick = () => signinModal.classList.remove("active");
+closeSignUp.onclick = () => signupModal.classList.remove("active");
+
+// close modal on background click
+window.onclick = e => {
+  if (e.target === signinModal) signinModal.classList.remove("active");
+  if (e.target === signupModal) signupModal.classList.remove("active");
+};
+</script>
+</body>
+</html>
+
